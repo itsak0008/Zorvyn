@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zorvyan API Documentation</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        margin: 0;
+        padding: 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+      .header {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+        padding: 40px;
+        text-align: center;
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 2.5em;
+        font-weight: 300;
+      }
+      .header p {
+        margin: 10px 0 0 0;
+        opacity: 0.9;
+        font-size: 1.2em;
+      }
+      .content {
+        padding: 40px;
+      }
+      .section {
+        margin-bottom: 40px;
+      }
+      .section h2 {
+        color: #333;
+        border-bottom: 3px solid #4facfe;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+      }
+      .endpoint {
+        background: #f8f9fa;
+        border-left: 4px solid #4facfe;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 0 8px 8px 0;
+      }
+      .method {
+        display: inline-block;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 0.9em;
+        margin-right: 10px;
+      }
+      .method.GET {
+        background: #28a745;
+        color: white;
+      }
+      .method.POST {
+        background: #007bff;
+        color: white;
+      }
+      .method.PATCH {
+        background: #ffc107;
+        color: black;
+      }
+      .method.DELETE {
+        background: #dc3545;
+        color: white;
+      }
+      .url {
+        font-family: "Courier New", monospace;
+        font-weight: bold;
+        color: #333;
+      }
+      .description {
+        margin: 10px 0;
+        color: #666;
+      }
+      .code-block {
+        background: #2d3748;
+        color: #e2e8f0;
+        padding: 20px;
+        border-radius: 8px;
+        margin: 15px 0;
+        overflow-x: auto;
+        font-family: "Courier New", monospace;
+        font-size: 0.9em;
+      }
+      .credentials {
+        background: #fff3cd;
+        border: 1px solid #ffeaa7;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+      .credentials h3 {
+        color: #856404;
+        margin-top: 0;
+      }
+      .status {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 12px;
+        font-size: 0.8em;
+        font-weight: bold;
+        margin-left: 10px;
+      }
+      .status.live {
+        background: #d4edda;
+        color: #155724;
+      }
+      .footer {
+        background: #f8f9fa;
+        padding: 20px;
+        text-align: center;
+        color: #666;
+        border-top: 1px solid #dee2e6;
+      }
+      .badge {
+        display: inline-block;
+        padding: 5px 10px;
+        background: #6c757d;
+        color: white;
+        border-radius: 15px;
+        font-size: 0.8em;
+        margin: 5px;
+      }
+      .badge.auth {
+        background: #dc3545;
+      }
+      .badge.admin {
+        background: #fd7e14;
+      }
+      .badge.analyst {
+        background: #20c997;
+      }
+      .badge.viewer {
+        background: #6c757d;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🚀 Zorvyan API</h1>
+        <p>Personal Finance Management Backend</p>
+        <div class="status live">● LIVE</div>
+      </div>
+
+      <div class="content">
+        <div class="section">
+          <h2>📋 Overview</h2>
+          <p>
+            Zorvyan is a comprehensive backend API for managing personal finance
+            records with role-based access control. Built with Express.js,
+            MongoDB, and JWT authentication.
+          </p>
+
+          <div class="credentials">
+            <h3>🔑 Test Credentials</h3>
+            <p><strong>Admin Account:</strong> admin@example.com / Admin@123</p>
+            <p><strong>Base URL:</strong> <code>http://localhost:5000</code></p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>🏥 Health Check</h2>
+          <div class="endpoint">
+            <span class="method GET">GET</span>
+            <span class="url">/health</span>
+            <div class="description">Check if the server is running</div>
+            <div class="code-block">curl http://localhost:5000/health</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>🔐 Authentication</h2>
+
+          <div class="endpoint">
+            <span class="method POST">POST</span>
+            <span class="url">/api/auth/register</span>
+            <div class="description">Register a new user account</div>
+            <div class="code-block">
+              curl -X POST http://localhost:5000/api/auth/register \ -H
+              "Content-Type: application/json" \ -d '{ "name": "John Doe",
+              "email": "john@example.com", "password": "password123" }'
+            </div>
+          </div>
+
+          <div class="endpoint">
+            <span class="method POST">POST</span>
+            <span class="url">/api/auth/login</span>
+            <div class="description">Login and receive JWT token</div>
+            <div class="code-block">
+              curl -X POST http://localhost:5000/api/auth/login \ -H
+              "Content-Type: application/json" \ -d '{ "email":
+              "admin@example.com", "password": "Admin@123" }'
+            </div>
+          </div>
+
+          <div class="endpoint">
+            <span class="method GET">GET</span>
+            <span class="url">/api/auth/users</span>
+            <div class="description">List all users (Admin only)</div>
+            <span class="badge admin">Admin</span>
+            <div class="code-block">
+              curl -X GET http://localhost:5000/api/auth/users \ -H
+              "Authorization: Bearer YOUR_TOKEN_HERE"
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>💰 Records Management</h2>
+
+          <div class="endpoint">
+            <span class="method POST">POST</span>
+            <span class="url">/api/records</span>
+            <div class="description">Create a new income/expense record</div>
+            <span class="badge admin">Admin</span>
+            <div class="code-block">
+              curl -X POST http://localhost:5000/api/records \ -H "Content-Type:
+              application/json" \ -H "Authorization: Bearer YOUR_TOKEN_HERE" \
+              -d '{ "amount": 5000, "type": "income", "category": "Salary",
+              "date": "2024-04-05", "note": "Monthly salary" }'
+            </div>
+          </div>
+
+          <div class="endpoint">
+            <span class="method GET">GET</span>
+            <span class="url">/api/records</span>
+            <div class="description">Get all records with pagination</div>
+            <span class="badge admin">Admin</span>
+            <span class="badge analyst">Analyst</span>
+            <div class="code-block">
+              curl -X GET "http://localhost:5000/api/records?page=1&limit=10" \
+              -H "Authorization: Bearer YOUR_TOKEN_HERE"
+            </div>
+          </div>
+
+          <div class="endpoint">
+            <span class="method GET">GET</span>
+            <span class="url">/api/records/:id</span>
+            <div class="description">Get a specific record by ID</div>
+            <span class="badge admin">Admin</span>
+            <span class="badge analyst">Analyst</span>
+            <div class="code-block">
+              curl -X GET http://localhost:5000/api/records/RECORD_ID \ -H
+              "Authorization: Bearer YOUR_TOKEN_HERE"
+            </div>
+          </div>
+
+          <div class="endpoint">
+            <span class="method PATCH">PATCH</span>
+            <span class="url">/api/records/:id</span>
+            <div class="description">Update a record</div>
+            <span class="badge admin">Admin</span>
+            <div class="code-block">
+              curl -X PATCH http://localhost:5000/api/records/RECORD_ID \ -H
+              "Content-Type: application/json" \ -H "Authorization: Bearer
+              YOUR_TOKEN_HERE" \ -d '{ "amount": 6000, "note": "Updated salary"
+              }'
+            </div>
+          </div>
+
+          <div class="endpoint">
+            <span class="method DELETE">DELETE</span>
+            <span class="url">/api/records/:id</span>
+            <div class="description">Delete a record</div>
+            <span class="badge admin">Admin</span>
+            <div class="code-block">
+              curl -X DELETE http://localhost:5000/api/records/RECORD_ID \ -H
+              "Authorization: Bearer YOUR_TOKEN_HERE"
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>📊 Dashboard</h2>
+
+          <div class="endpoint">
+            <span class="method GET">GET</span>
+            <span class="url">/api/dashboard/summary</span>
+            <div class="description">Get financial summary and analytics</div>
+            <span class="badge auth">Authenticated</span>
+            <div class="code-block">
+              curl -X GET http://localhost:5000/api/dashboard/summary \ -H
+              "Authorization: Bearer YOUR_TOKEN_HERE"
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>🔒 Authentication & Roles</h2>
+          <p>
+            All protected endpoints require a Bearer token in the Authorization
+            header:
+          </p>
+          <div class="code-block">
+            Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
+          </div>
+
+          <h3>Role Permissions:</h3>
+          <ul>
+            <li>
+              <span class="badge admin">Admin</span>: Full access to all
+              endpoints
+            </li>
+            <li>
+              <span class="badge analyst">Analyst</span>: Read access to records
+              and dashboard
+            </li>
+            <li>
+              <span class="badge viewer">Viewer</span>: Dashboard access only
+            </li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h2>🧪 Testing</h2>
+          <p>Run the comprehensive API test suite:</p>
+          <div class="code-block">
+            # Set admin credentials and run tests
+            $env:SMOKE_ADMIN_EMAIL="admin@example.com"
+            $env:SMOKE_ADMIN_PASSWORD="Admin@123" node scripts/check-api.js
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>🚀 Built with Express.js, MongoDB, and JWT Authentication</p>
+        <p>📖 View source code on GitHub | 📧 Contact: support@zorvyan.com</p>
+      </div>
+    </div>
+  </body>
+</html>
